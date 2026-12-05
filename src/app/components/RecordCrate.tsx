@@ -146,8 +146,8 @@ export function RecordCrate() {
         if (!area || !crate || mode !== "crate") return;
         const measure = () => {
             const w = crate.clientWidth;
-            const h = area.clientHeight - 40 - 56 - 96; // alt boşluk + zemin cetveli + müzik düğmesi ve boşlukları
-            const s = Math.round(Math.max(140, Math.min(440, w * 0.32, h / 1.08)));
+            const h = area.clientHeight - 20 - 56 - 76; // alt boşluk + zemin cetveli + müzik düğmesi ve boşlukları
+            const s = Math.round(Math.max(140, Math.min(500, w * 0.36, h / 1.08)));
             setDims({ w, s });
         };
         const ro = new ResizeObserver(measure);
@@ -198,39 +198,46 @@ export function RecordCrate() {
     return (
         <section
             id="projects"
-            className={`grain relative overflow-hidden flex flex-col pt-6 md:pt-8 ${mode === "crate" ? "h-[100svh]" : "min-h-[100svh]"}`}
+            className={`grain relative overflow-hidden flex flex-col pt-4 md:pt-8 ${mode === "crate" ? "h-[100svh]" : "min-h-[100svh]"}`}
             onPointerLeave={() => setHovered(-1)}
         >
             <div className="container mx-auto px-4 md:px-6 relative z-10">
                 {/* Üst satır */}
-                <header className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-8 gap-y-3 font-mono text-xs md:text-sm uppercase tracking-[0.18em] text-foreground">
-                    <span className="rise" style={{ animationDelay: "0.05s" }}>
-                        <span className="text-foreground">{t["hero.name"]}</span> — {t["hero.title"]}
+                <header className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 lg:gap-x-8 gap-y-3 font-mono text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.18em] text-foreground">
+                    <span className="rise flex-1 min-w-0 flex flex-col gap-1 sm:block lg:flex-none" style={{ animationDelay: "0.05s" }}>
+                        <span className="text-foreground">{t["hero.name"]}</span>
+                        <span className="hidden sm:inline"> — </span>
+                        <span>{t["hero.title"]}</span>
                     </span>
-                    <nav aria-label="Links" className="rise flex flex-wrap items-center gap-x-6 xl:gap-x-8 gap-y-2 order-3 lg:order-none w-full lg:w-auto" style={{ animationDelay: "0.12s" }}>
+                    <nav aria-label="Links" className="rise flex flex-wrap items-center justify-between sm:justify-start gap-x-2 sm:gap-x-6 xl:gap-x-8 lg:gap-y-2 order-3 lg:order-none w-full lg:w-auto border-y border-foreground/15 lg:border-0 tracking-[0.08em] sm:tracking-[0.18em]" style={{ animationDelay: "0.12s" }}>
                         {LINKS.map((l) => (
                             <a
                                 key={l.key}
                                 lang="en"
                                 href={l.href}
                                 {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                                className="group inline-flex items-center gap-1 hover:text-foreground transition-colors"
+                                className="group inline-flex items-center gap-1 py-3 lg:py-0 hover:text-foreground transition-colors"
                             >
                                 <span className="bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat bg-[length:0%_1px] bg-[position:0_100%] group-hover:bg-[length:100%_1px] transition-[background-size] duration-500">
-                                    {l.label}
+                                    {l.key === "phone" ? (
+                                        <>
+                                            <span className="sm:hidden">{language === "tr" ? "Telefon" : "Phone"}</span>
+                                            <span className="hidden sm:inline">{l.label}</span>
+                                        </>
+                                    ) : l.label}
                                 </span>
-                                <span className="text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                                <span className="hidden sm:inline text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
                             </a>
                         ))}
                         <button
                             type="button"
                             onClick={() => setShowExperience(true)}
-                            className="group inline-flex items-center gap-1 uppercase tracking-[0.18em] hover:text-foreground transition-colors"
+                            className="group inline-flex items-center gap-1 py-3 lg:py-0 uppercase tracking-[inherit] hover:text-foreground transition-colors"
                         >
                             <span className="bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat bg-[length:0%_1px] bg-[position:0_100%] group-hover:bg-[length:100%_1px] transition-[background-size] duration-500">
                                 {t["crate.experience"]}
                             </span>
-                            <span className="text-primary transition-transform group-hover:-translate-x-0.5">←</span>
+                            <span className="hidden sm:inline text-primary transition-transform group-hover:-translate-x-0.5">←</span>
                         </button>
                     </nav>
                     <div className="rise flex items-center gap-2 normal-case tracking-normal" style={{ animationDelay: "0.18s" }}>
@@ -240,7 +247,7 @@ export function RecordCrate() {
                 </header>
 
                 {/* Başlık + okuma paneli */}
-                <div className="mt-6 md:mt-8 grid grid-cols-1 lg:grid-cols-[max-content_12px_minmax(0,46rem)] lg:justify-center items-center gap-6 lg:gap-12">
+                <div className="mt-5 md:mt-8 grid grid-cols-1 lg:grid-cols-[max-content_12px_minmax(0,46rem)] lg:justify-center items-center gap-3 lg:gap-12">
                     <h1 className="w-max font-display leading-[0.85] tracking-[-0.02em]" style={{ fontSize: "clamp(2.6rem, 5.4vw, 6.5rem)" }}>
                         <span className="sr-only">{t["hero.name"]} — </span>
                         <span className="inline-block overflow-hidden align-bottom pt-[0.15em] -mt-[0.15em] pb-[0.3em] -mb-[0.22em] pr-[0.06em] -mr-[0.06em]">
@@ -269,7 +276,7 @@ export function RecordCrate() {
                             </div>
                         ) : (
                             <div>
-                                <p className="text-base md:text-lg leading-relaxed text-foreground">{t["about.description"]}</p>
+                                <p className="text-[15px] leading-snug sm:text-base sm:leading-relaxed md:text-lg md:leading-relaxed text-foreground">{t["about.description"]}</p>
                             </div>
                         )}
                     </div>
@@ -278,7 +285,7 @@ export function RecordCrate() {
 
             {/* ───── Kasa ───── */}
             {mode === "crate" ? (
-                <div ref={crateAreaRef} className="container mx-auto px-4 md:px-6 relative z-10 flex-1 min-h-0 flex flex-col pb-10">
+                <div ref={crateAreaRef} className="container mx-auto px-4 md:px-6 relative z-10 flex-1 min-h-0 flex flex-col pb-5">
                     {/* Müzik: hakkımda bloğu ile plakların tam ortasında */}
                     <div className="flex-1 min-h-[72px] flex items-center justify-center rise" style={{ animationDelay: "0.45s" }}>
                         <NowPlaying />
@@ -337,10 +344,10 @@ export function RecordCrate() {
             ) : (
                 /* ───── Dokunmatik / dar ekran: kaydırmalı şerit ───── */
                 <div className="relative z-10 flex-1 flex flex-col">
-                    <div className="flex-1 min-h-[72px] flex items-center justify-center rise" style={{ animationDelay: "0.45s" }}>
+                    <div className="flex-1 min-h-[60px] flex items-center justify-center rise" style={{ animationDelay: "0.45s" }}>
                         <NowPlaying />
                     </div>
-                    <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory px-4 md:px-6 pb-6 pt-16 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory px-4 md:px-6 pb-4 pt-12 scroll-px-4 md:scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         {projects.map((project, i) => (
                             <button
                                 key={project.id}
@@ -350,7 +357,7 @@ export function RecordCrate() {
                                 className="crate-drop snap-center shrink-0 text-left group"
                                 style={{ animationDelay: `${0.2 + i * 0.06}s` }}
                             >
-                                <div className="relative w-[68vw] max-w-[320px] aspect-square">
+                                <div className="relative w-[74vw] max-w-[360px] aspect-square">
                                     <div className="absolute top-[3%] left-[3%] w-[94%] h-[94%] -translate-y-[14%]">
                                         <Vinyl index={i} title={project.title[language]} />
                                     </div>
@@ -368,7 +375,7 @@ export function RecordCrate() {
 
             {/* Yetenek bandı */}
             <div lang="en" className="relative z-10 mt-2 shrink-0 overflow-hidden group/marquee" aria-label="Skills">
-                <div className="marquee flex w-max py-4 font-mono text-sm md:text-base uppercase tracking-[0.15em] text-foreground group-hover/marquee:[animation-play-state:paused]">
+                <div className="marquee flex w-max py-3 md:py-4 font-mono text-sm md:text-base uppercase tracking-[0.15em] text-foreground group-hover/marquee:[animation-play-state:paused]">
                     {[0, 1].map((copy) => (
                         <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
                             {SKILLS.map((skill) => (
@@ -452,10 +459,22 @@ function RecordModal({ index, onClose, onNavigate }: { index: number; onClose: (
             <div className="grain absolute inset-0 pointer-events-none" />
 
             {/* Üst bar */}
-            <div className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-5 md:px-10 py-6 font-mono text-sm md:text-base uppercase tracking-[0.18em] text-foreground">
-                <span>
-                    <span className="text-foreground">{pad(index + 1)}</span> / {pad(projects.length)}
-                </span>
+            <div className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-5 md:px-10 py-4 lg:py-6 border-b border-foreground/10 bg-background/90 backdrop-blur-md lg:border-0 lg:bg-transparent lg:backdrop-blur-none font-mono text-sm md:text-base uppercase tracking-[0.18em] text-foreground">
+                <div className="flex items-center gap-2">
+                    <button onClick={() => onNavigate(-1)} aria-label="Previous" className="lg:hidden -my-2 -ml-3 p-2.5 cursor-pointer">
+                        <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M15 5l-7 7 7 7" />
+                        </svg>
+                    </button>
+                    <span>
+                        <span className="text-foreground">{pad(index + 1)}</span> / {pad(projects.length)}
+                    </span>
+                    <button onClick={() => onNavigate(1)} aria-label="Next" className="lg:hidden -my-2 p-2.5 cursor-pointer">
+                        <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
                 <div className="flex items-center">
                     <button
                         ref={closeBtn}
@@ -479,7 +498,7 @@ function RecordModal({ index, onClose, onNavigate }: { index: number; onClose: (
                     key={label}
                     onClick={() => onNavigate(dir)}
                     aria-label={label}
-                    className={`absolute ${side} top-1/2 -translate-y-1/2 z-20 p-3 text-foreground hover:text-primary ${nudge} transition-all duration-300 cursor-pointer`}
+                    className={`hidden lg:block absolute ${side} top-1/2 -translate-y-1/2 z-20 p-3 text-foreground hover:text-primary ${nudge} transition-all duration-300 cursor-pointer`}
                 >
                     <svg viewBox="0 0 24 24" className="w-9 h-9 md:w-11 md:h-11" fill="none" stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round">
                         <path d={d} />
@@ -488,11 +507,11 @@ function RecordModal({ index, onClose, onNavigate }: { index: number; onClose: (
             ))}
 
             {/* İçerik */}
-            <div className="relative z-10 h-full overflow-y-auto overscroll-contain" onClick={(e) => e.target === e.currentTarget && requestClose()}>
-                <div className="min-h-full container mx-auto px-5 md:px-10 pt-24 pb-16 lg:pt-20 lg:pb-10 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 lg:gap-16 items-center pointer-events-none [&>*]:pointer-events-auto">
+            <div className="relative z-10 h-full overflow-y-auto overflow-x-hidden overscroll-contain" onClick={(e) => e.target === e.currentTarget && requestClose()}>
+                <div className="min-h-full container mx-auto px-5 md:px-10 pt-24 pb-16 lg:pt-20 lg:pb-10 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] content-start lg:content-normal gap-8 lg:gap-16 items-center pointer-events-none [&>*]:pointer-events-auto">
                     {/* Sol: kılıf + dışarı çıkan plak */}
                     <div className="w-full">
-                    <div className="relative w-[62%] lg:w-[64%] max-w-[480px] lg:max-w-[min(480px,62vh)] aspect-square mx-auto lg:mx-0" style={{ ["--disc-out" as string]: "42%" }}>
+                    <div className="relative w-[66%] lg:w-[64%] max-w-[360px] sm:max-w-[420px] lg:max-w-[min(480px,62vh)] aspect-square ml-[4%] sm:ml-[calc(50%-250px)] lg:ml-0" style={{ ["--disc-out" as string]: "42%" }}>
                         <div className="modal-disc absolute top-[2%] left-[2%] w-[96%] h-[96%]">
                             <Vinyl index={index} title={project.title[language]} spinning caption />
                         </div>
@@ -575,31 +594,47 @@ function RecordModal({ index, onClose, onNavigate }: { index: number; onClose: (
                             <path d="M5 5l14 14M19 5L5 19" />
                         </svg>
                     </button>
-                    <div className="flex items-center gap-1 sm:gap-4 max-w-full">
+                    <div className="flex items-center justify-center sm:gap-4 max-w-full">
                         {images.length > 1 && (
                             <button aria-label="Previous"
-                                    className="shrink-0 p-1 sm:p-2 text-white/80 hover:text-primary hover:-translate-x-1 transition-all duration-300 cursor-pointer"
+                                    className="hidden sm:block shrink-0 p-2 text-white/80 hover:text-primary hover:-translate-x-1 transition-all duration-300 cursor-pointer"
                                     onClick={(e) => { e.stopPropagation(); setShot((shot - 1 + images.length) % images.length); }}>
-                                <svg viewBox="0 0 24 24" className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16" fill="none" stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round">
+                                <svg viewBox="0 0 24 24" className="w-14 h-14 md:w-16 md:h-16" fill="none" stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M15 5l-7 7 7 7" />
                                 </svg>
                             </button>
                         )}
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={images[shot]} alt={`${project.title[language]} ${shot + 1}`}
-                             className="min-w-0 max-w-full max-h-[80vh] object-contain" onClick={(e) => e.stopPropagation()} />
+                             className="min-w-0 max-w-full max-h-[75vh] object-contain" onClick={(e) => e.stopPropagation()} />
                         {images.length > 1 && (
                             <button aria-label="Next"
-                                    className="shrink-0 p-1 sm:p-2 text-white/80 hover:text-primary hover:translate-x-1 transition-all duration-300 cursor-pointer"
+                                    className="hidden sm:block shrink-0 p-2 text-white/80 hover:text-primary hover:translate-x-1 transition-all duration-300 cursor-pointer"
                                     onClick={(e) => { e.stopPropagation(); setShot((shot + 1) % images.length); }}>
-                                <svg viewBox="0 0 24 24" className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16" fill="none" stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round">
+                                <svg viewBox="0 0 24 24" className="w-14 h-14 md:w-16 md:h-16" fill="none" stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M9 5l7 7-7 7" />
                                 </svg>
                             </button>
                         )}
                     </div>
-                    <div className="mt-5 font-mono text-xs tracking-[0.2em] text-white/70" onClick={(e) => e.stopPropagation()}>
-                        {pad(shot + 1)} / {pad(images.length)}
+                    <div className="mt-3 sm:mt-5 flex items-center gap-4 font-mono text-xs tracking-[0.2em] text-white/70" onClick={(e) => e.stopPropagation()}>
+                        {images.length > 1 && (
+                            <button aria-label="Previous" className="sm:hidden p-3 text-white/80 active:text-primary cursor-pointer"
+                                    onClick={() => setShot((shot - 1 + images.length) % images.length)}>
+                                <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M15 5l-7 7 7 7" />
+                                </svg>
+                            </button>
+                        )}
+                        <span>{pad(shot + 1)} / {pad(images.length)}</span>
+                        {images.length > 1 && (
+                            <button aria-label="Next" className="sm:hidden p-3 text-white/80 active:text-primary cursor-pointer"
+                                    onClick={() => setShot((shot + 1 + images.length) % images.length)}>
+                                <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M9 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        )}
                     </div>
                 </div>
             )}

@@ -236,11 +236,11 @@ export function NowPlaying() {
                     <span
                         key={track.src}
                         lang="tr"
-                        className="rise inline-block pl-2 pr-3 font-mono text-xs uppercase tracking-[0.15em] text-foreground whitespace-nowrap"
+                        className="rise inline-block max-w-[calc(100vw-12rem)] truncate align-middle sm:max-w-none pl-2 pr-3 font-mono text-xs uppercase tracking-[0.15em] text-foreground whitespace-nowrap"
                         style={{ animationDuration: "0.5s" }}
                     >
                         {track.artist} — {track.title}
-                        <span className="ml-3 text-foreground tabular-nums normal-case">
+                        <span className="hidden sm:inline ml-3 text-foreground tabular-nums normal-case">
                             {fmt(time)} / {fmt(duration)}
                         </span>
                     </span>
