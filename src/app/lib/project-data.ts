@@ -43,49 +43,19 @@ export const projects: Project[] = [
         demoUrl: "https://virtualexhibitionart.com",
     },
     {
-        id: "assid",
+        id: "loon",
         title: {
-            en: "ASSİD Association Platform",
-            tr: "ASSİD Dernek Platformu",
+            en: "LOON Digital Agency Website",
+            tr: "LOON Dijital Ajans Web Sitesi",
         },
         description: {
-            en: "The web platform and mobile app of ASSİD (Ankara Siteler Industrialists and Businesspeople Association): a public website with news, events, board and president pages and a searchable member company directory, plus member and admin panels for online membership applications, membership fees, messaging, push notifications and PDF document generation.",
-            tr: "ASSİD'in (Ankara Siteler Sanayici ve İş İnsanları Derneği) web platformu ve mobil uygulaması: haberler, etkinlikler, yönetim kurulu ve başkanın mesajı sayfaları ile aranabilir üye firma rehberi içeren kurumsal bir site; online üyelik başvurusu, aidat takibi, mesajlaşma, anlık bildirimler ve PDF belge üretimi sunan üye ve yönetici panelleri."
+            en: "The bilingual website of LOON, a digital agency, designed as a calm, award-level experience: a preloader, a showreel that expands to full screen on scroll, page transitions, sector and brand pages, a custom cursor and a 3D loon bird that accompanies the visitor while scrolling.",
+            tr: "Dijital ajans LOON'un, sakin ve ödül seviyesinde bir deneyim olarak tasarlanan iki dilli web sitesi: preloader, kaydırdıkça tam ekrana açılan showreel, sayfa geçişleri, sektör ve marka sayfaları, özel imleç ve kaydırma boyunca ziyaretçiye eşlik eden 3D bir loon kuşu."
         },
-        technologies: ["NestJS", "React", "React Native", "Expo", "TypeScript", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Socket.IO", "Tailwind CSS"],
-        imageUrl: "/projects/assid/assid-1.webp",
-        images: ["/projects/assid/assid-1.webp", "/projects/assid/assid-2.webp", "/projects/assid/assid-3.webp"],
-        demoUrl: "https://assid-frontend-react.vercel.app",
-    },
-    {
-        id: "greenpi-enerji",
-        title: {
-            en: "Green Pi Energy Website",
-            tr: "Green Pi Enerji Web Sitesi",
-        },
-        description: {
-            en: "The corporate website of Green Pi Energy: an interactive map of buildings such as solar power plants, malls, hospitals and data centers; clicking a building opens a filter drawer listing products suited to that location. Products, 3D models and videos are managed from a hidden admin panel backed by an API and a Postgres database, with media served via Cloudinary and automatic deployment to a VPS.",
-            tr: "Green Pi Enerji'nin kurumsal web sitesi: GES santrali, AVM, hastane, veri merkezi gibi binaların yer aldığı interaktif bir harita; bir binaya tıklayınca o lokasyona uygun ürünleri listeleyen bir filtre paneli açılır. Ürünler, 3D modeller ve videolar API ve Postgres veritabanına bağlı gizli bir yönetim panelinden yönetilir; medya Cloudinary üzerinden sunulur, VPS'e otomatik deploy edilir."
-        },
-        technologies: ["React", "TypeScript", "Vite", "Fastify", "PostgreSQL", "Prisma", "GSAP", "Tailwind CSS", "Cloudinary", "Docker"],
-        imageUrl: "/projects/greenpi/greenpi-1.webp",
-        images: ["/projects/greenpi/greenpi-1.webp", "/projects/greenpi/greenpi-2.webp", "/projects/greenpi/greenpi-3.webp", "/projects/greenpi/greenpi-4.webp"],
-        demoUrl: "https://greenpi.com.tr",
-    },
-    {
-        id: "adanex",
-        title: {
-            en: "Adanex Website",
-            tr: "Adanex Web Sitesi",
-        },
-        description: {
-            en: "The bilingual corporate website of Adanex, a company selling ATEX-certified equipment for flammable and explosive environments. Built for an award-level experience with scroll-driven GSAP animations, smooth scrolling, custom page transitions and a custom cursor, with SEO-friendly language-based routing.",
-            tr: "Yanıcı ve patlayıcı ortamlarda kullanılan ATEX sertifikalı ekipmanlar satan Adanex firmasının iki dilli kurumsal web sitesi. Scroll'a bağlı GSAP animasyonları, yumuşak kaydırma, özel sayfa geçişleri ve özel imleçle ödül seviyesinde bir deneyim hedeflenerek, SEO dostu dil bazlı yönlendirmeyle geliştirildi."
-        },
-        technologies: ["React", "TypeScript", "Vite", "GSAP", "Lenis", "i18next", "Vercel"],
-        imageUrl: "/projects/adanex/adanex-1.webp",
-        images: ["/projects/adanex/adanex-1.webp", "/projects/adanex/adanex-2.webp", "/projects/adanex/adanex-3.webp", "/projects/adanex/adanex-4.webp"],
-        demoUrl: "https://adanex.greenpiworks.com",
+        technologies: ["React", "TypeScript", "Vite", "GSAP", "Lenis", "OGL", "WebGL", "i18next", "Vercel"],
+        imageUrl: "/projects/loon/loon-1.webp",
+        images: ["/projects/loon/loon-1.webp", "/projects/loon/loon-2.webp", "/projects/loon/loon-3.webp", "/projects/loon/loon-4.webp"],
+        demoUrl: "https://www.loon.com.tr/tr",
     },
     {
         id: "ergu",
@@ -103,6 +73,51 @@ export const projects: Project[] = [
         demoUrl: "https://ergu.greenpiworks.com",
     },
     {
+        id: "capa-lps",
+        title: {
+            en: "Çapa LPS Website",
+            tr: "Çapa LPS Web Sitesi",
+        },
+        description: {
+            en: "The bilingual corporate website of Çapa LPS, a lightning protection systems company, opening with a real-time 3D scene where lightning strikes code-generated buildings. Includes service pages, product catalogs that can be browsed page by page, a lightning risk pre-assessment form that sends results by email, and an admin panel for the blog and anonymous site statistics, with SEO-friendly pre-generated pages for each language.",
+            tr: "Yıldırımdan korunma sistemleri firması Çapa LPS'in, kodla üretilen binalara yıldırım düşen gerçek zamanlı bir 3D sahneyle açılan iki dilli kurumsal web sitesi. Hizmet sayfaları, sayfa sayfa gezilebilen ürün katalogları, sonucu e-postayla gönderen yıldırım risk ön değerlendirme formu ve blog ile anonim site istatistikleri için bir yönetim paneli içerir; her dil için SEO dostu sayfalar derleme sırasında üretilir."
+        },
+        technologies: ["React", "TypeScript", "Vite", "React Three Fiber", "Three.js", "GSAP", "Lenis", "i18next", "Vercel Functions", "Cloudflare R2", "Upstash Redis", "Resend"],
+        imageUrl: "/projects/capa-lps/capa-1.webp",
+        images: ["/projects/capa-lps/capa-1.webp", "/projects/capa-lps/capa-2.webp", "/projects/capa-lps/capa-3.webp", "/projects/capa-lps/capa-4.webp"],
+        demoUrl: "https://www.capalps.com",
+    },
+    {
+        id: "adanex",
+        title: {
+            en: "Adanex Website",
+            tr: "Adanex Web Sitesi",
+        },
+        description: {
+            en: "The bilingual corporate website of Adanex, a company selling ATEX-certified equipment for flammable and explosive environments. Built for an award-level experience with scroll-driven GSAP animations, smooth scrolling, custom page transitions and a custom cursor, with SEO-friendly language-based routing.",
+            tr: "Yanıcı ve patlayıcı ortamlarda kullanılan ATEX sertifikalı ekipmanlar satan Adanex firmasının iki dilli kurumsal web sitesi. Scroll'a bağlı GSAP animasyonları, yumuşak kaydırma, özel sayfa geçişleri ve özel imleçle ödül seviyesinde bir deneyim hedeflenerek, SEO dostu dil bazlı yönlendirmeyle geliştirildi."
+        },
+        technologies: ["React", "TypeScript", "Vite", "GSAP", "Lenis", "i18next", "Vercel"],
+        imageUrl: "/projects/adanex/adanex-1.webp",
+        images: ["/projects/adanex/adanex-1.webp", "/projects/adanex/adanex-2.webp", "/projects/adanex/adanex-3.webp", "/projects/adanex/adanex-4.webp"],
+        demoUrl: "https://adanex.greenpiworks.com",
+    },
+    {
+        id: "greenpi-enerji",
+        title: {
+            en: "Green Pi Energy Website",
+            tr: "Green Pi Enerji Web Sitesi",
+        },
+        description: {
+            en: "The corporate website of Green Pi Energy: an interactive map of buildings such as solar power plants, malls, hospitals and data centers; clicking a building opens a filter drawer listing products suited to that location. Products, 3D models and videos are managed from a hidden admin panel backed by an API and a Postgres database, with media served via Cloudinary and automatic deployment to a VPS.",
+            tr: "Green Pi Enerji'nin kurumsal web sitesi: GES santrali, AVM, hastane, veri merkezi gibi binaların yer aldığı interaktif bir harita; bir binaya tıklayınca o lokasyona uygun ürünleri listeleyen bir filtre paneli açılır. Ürünler, 3D modeller ve videolar API ve Postgres veritabanına bağlı gizli bir yönetim panelinden yönetilir; medya Cloudinary üzerinden sunulur, VPS'e otomatik deploy edilir."
+        },
+        technologies: ["React", "TypeScript", "Vite", "Fastify", "PostgreSQL", "Prisma", "GSAP", "Tailwind CSS", "Cloudinary", "Docker"],
+        imageUrl: "/projects/greenpi/greenpi-1.webp",
+        images: ["/projects/greenpi/greenpi-1.webp", "/projects/greenpi/greenpi-2.webp", "/projects/greenpi/greenpi-3.webp", "/projects/greenpi/greenpi-4.webp"],
+        demoUrl: "https://greenpi.com.tr",
+    },
+    {
         id: "davinci",
         title: {
             en: "Da Vinci Board Game Cafe",
@@ -118,6 +133,21 @@ export const projects: Project[] = [
         demoUrl: "https://www.davinciboardgame.com",
     },
     {
+        id: "assid",
+        title: {
+            en: "ASSİD Association Platform",
+            tr: "ASSİD Dernek Platformu",
+        },
+        description: {
+            en: "The web platform and mobile app of ASSİD (Ankara Siteler Industrialists and Businesspeople Association): a public website with news, events, board and president pages and a searchable member company directory, plus member and admin panels for online membership applications, membership fees, messaging, push notifications and PDF document generation.",
+            tr: "ASSİD'in (Ankara Siteler Sanayici ve İş İnsanları Derneği) web platformu ve mobil uygulaması: haberler, etkinlikler, yönetim kurulu ve başkanın mesajı sayfaları ile aranabilir üye firma rehberi içeren kurumsal bir site; online üyelik başvurusu, aidat takibi, mesajlaşma, anlık bildirimler ve PDF belge üretimi sunan üye ve yönetici panelleri."
+        },
+        technologies: ["NestJS", "React", "React Native", "Expo", "TypeScript", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Socket.IO", "Tailwind CSS"],
+        imageUrl: "/projects/assid/assid-1.webp",
+        images: ["/projects/assid/assid-1.webp", "/projects/assid/assid-2.webp", "/projects/assid/assid-3.webp"],
+        demoUrl: "https://assid-frontend-react.vercel.app",
+    },
+    /*{
         id: "rolefit",
         title: {
             en: "RoleFit",
@@ -131,7 +161,7 @@ export const projects: Project[] = [
         imageUrl: "/projects/rolefit/rolefit-1.webp",
         images: ["/projects/rolefit/rolefit-1.webp", "/projects/rolefit/rolefit-2.webp"],
         githubUrl: "https://github.com/mustafaakagunduz/RoleFit",
-    },
+    },*/
     {
         id: "pinorex",
         title: {
@@ -147,7 +177,7 @@ export const projects: Project[] = [
         images: ["/projects/pinorex/pinorex-1.webp", "/projects/pinorex/pinorex-2.webp"],
         githubUrl: "https://github.com/mustafaakagunduz/emlakci-tenant",
     },
-    {
+    /*{
         id: "skytrack",
         title: {
             en: "SkyTrack",
@@ -161,7 +191,7 @@ export const projects: Project[] = [
         imageUrl: "/projects/skytrack/skytrack-1.webp",
         images: ["/projects/skytrack/skytrack-1.webp", "/projects/skytrack/skytrack-2.webp"],
         githubUrl: "https://github.com/mustafaakagunduz/sky-track",
-    },
+    },*/
     /*{
         id: "project-1",
         title: {
@@ -237,7 +267,7 @@ export const projects: Project[] = [
         images: ["/projects/skillfit/hrsam.webp" , "/projects/skillfit/skillfit-1.webp","/projects/skillfit/skillfit-2.webp","/projects/skillfit/skillfit-5.webp","/projects/skillfit/skillfit-6.webp"],
 
         githubUrl: "https://github.com/mustafaakagunduz/BBM479-BE"
-    },{
+    },/*{
         id: "project-3",
         title: {
             en: "Algorithm Question Tracker",
@@ -252,8 +282,8 @@ export const projects: Project[] = [
         images: ["/projects/question-tracker/question.webp"],
         demoUrl: "https://question-tracker-seven.vercel.app",
         githubUrl: "https://github.com/mustafaakagunduz/question-tracker"
-    },
-    {
+    },*/
+    /*{
         id: "project-4",
         title: {
             en: "My Kanban",
@@ -268,7 +298,7 @@ export const projects: Project[] = [
         images: ["/projects/kanban/kanban.webp"],
         demoUrl: "https://personal-kanban-board.vercel.app",
         githubUrl: "https://github.com/mustafaakagunduz/personal-kanban-board"
-    },
+    },*/
     /*{
         id: "project-5",
         title: {
